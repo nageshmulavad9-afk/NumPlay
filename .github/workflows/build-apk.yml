@@ -44,6 +44,10 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Fix InkIcons compatibility
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: sed -i 's/quadraticTo(/quadraticBezierTo(/g' app/src/main/java/com/numplay/game/ui/components/InkIcons.kt
+
       - name: Build Debug APK
         working-directory: ${{ env.PROJECT_DIR }}
         run: gradle assembleDebug --stacktrace
